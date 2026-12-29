@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Parure, frase por frase</title>
+<style>
+:root{--bg:#eef0f4;--card:#fff;--ink:#1c2233;--mut:#5d667c;--line:#cfd5e1;--fr:#1f3fa8;--es:#8f2452;--on:#e3e9fb;--one:#f8e6ee}
+@media (prefers-color-scheme:dark){:root{--bg:#131724;--card:#1c2233;--ink:#eceff7;--mut:#a3adc4;--line:#353e56;--fr:#a3b8ff;--es:#f3a3c2;--on:#26325a;--one:#472338}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 16px 200px}
+main{max-width:620px;margin:0 auto}
+header{padding:28px 0 4px}
+h1{font:600 34px/1.1 "Iowan Old Style",Palatino,Georgia,serif;margin:0}
+header p{margin:6px 0 0;color:var(--mut)}
+#necklace{display:block;width:100%;height:auto;margin:6px 0 10px;overflow:visible}
+#necklace>path{fill:none;stroke:var(--mut);stroke-width:1.5}
+.bead{cursor:pointer}
+.bead .hit{fill:transparent}
+.bead .gem{fill:var(--card);stroke:var(--mut);stroke-width:1.5}
+.bead text{font:600 12px system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.bead.done .gem{fill:var(--on);stroke:var(--fr)}
+.bead.now .gem{fill:var(--fr);stroke:var(--fr)}
+.bead.now text{fill:var(--bg)}
+ol{list-style:none;margin:0;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden;scroll-margin:20px 0 220px}
+li.now{border-color:var(--fr)}
+.ph{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;padding:13px 16px;font:20px/1.4 "Iowan Old Style",Palatino,Georgia,serif;cursor:pointer}
+.ph small{display:block;font:600 12px/1.4 system-ui,sans-serif;margin-bottom:2px}
+.fr small{color:var(--fr)}.es small{color:var(--es)}
+.es{border-top:1px solid var(--line);font-size:18px}
+.fr.on{background:var(--on)}.es.on{background:var(--one)}
+.hide .es:not(.show) span{filter:blur(7px);user-select:none}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#bar>div{max-width:620px;margin:0 auto}
+.main{display:flex;align-items:center;justify-content:center;gap:14px}
+.main button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.main #play{width:60px;height:60px;background:var(--fr);color:var(--bg);border:0}
+svg.i{width:22px;height:22px;fill:currentColor}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.opts label{font-size:13px;color:var(--mut);display:block;min-width:0}
+select{display:block;width:100%;margin-top:3px;height:42px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 6px}
+.tog{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.tog button{min-height:44px;font:14px/1.2 system-ui,sans-serif;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer;padding:4px}
+.tog button[aria-pressed=true]{background:var(--on);border-color:var(--fr);color:var(--fr);font-weight:600}
+:focus-visible{outline:3px solid var(--fr);outline-offset:2px}
+footer{color:var(--mut);font-size:13px;padding:10px 0 60px}
+footer a{color:inherit}
+#msg{color:var(--es);min-height:0}
+</style>
+</head>
+<body>
+<main>
+<header><h1 lang="fr">La Parure</h1><p>Guy de Maupassant, 1884. Primer párrafo, francés y español.</p></header>
+<svg id="necklace" viewBox="0 0 360 92" role="group" aria-label="Elegir frase"><path d="M4 6 Q180 128 356 6"/></svg>
+<p id="msg" role="status"></p>
+<ol id="list"></ol>
+<footer>
+<p>Texto original en dominio público. Traducción al español hecha con IA para esta prueba. Voces sintéticas generadas con Piper.</p>
+<p>Voz española: modelo sharvard, a partir del <a href="https://datashare.ed.ac.uk/handle/10283/574">corpus Sharvard</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Voz francesa: modelo upmc, a partir de <a href="https://github.com/marytts/upmc-jessica-data">upmc-jessica-data</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+</footer>
+</main>
+<div id="bar"><div>
+<div class="main">
+<button id="prev" aria-label="Frase anterior"><svg class="i" viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.500 12z"/></svg></button>
+<button id="play" aria-label="Reproducir"><svg class="i" viewBox="0 0 24 24"><path id="ico" d="M7 4v16l13-8z"/></svg></button>
+<button id="next" aria-label="Frase siguiente"><svg class="i" viewBox="0 0 24 24"><path d="M15.500 5H18v14h-2.500zM4 5v14l10.500-7z"/></svg></button>
+</div>
+<div class="opts">
+<label>Orden<select id="mode"><option value="fe">FR → ES</option><option value="ef">ES → FR</option><option value="f">Solo FR</option></select></label>
+<label>Velocidad<select id="rate"><option value=".6">0,6×</option><option value=".8">0,8×</option><option value="1" selected>1×</option><option value="1.2">1,2×</option></select></label>
+<label>Repetir francés<select id="rep"><option>1</option><option>2</option><option>3</option></select></label>
+</div>
+<div class="tog">
+<button id="gap" aria-pressed="false">Pausa para repetir</button>
+<button id="loop" aria-pressed="false">Repetir esta frase</button>
+<button id="hide" aria-pressed="false">Tapar español</button>
+</div>
+</div></div>
+<script src="clips/fr1.js"></script>
+<script src="clips/es1.js"></script>
+<script src="clips/fr2.js"></script>
+<script src="clips/es2.js"></script>
+<script src="clips/fr3.js"></script>
+<script src="clips/es3.js"></script>
+<script src="clips/fr4.js"></script>
+<script src="clips/es4.js"></script>
+<script src="clips/fr5.js"></script>
+<script src="clips/es5.js"></script>
+<script src="clips/fr6.js"></script>
+<script src="clips/es6.js"></script>
+<script>
+const DATA=[{"fr": "C’était une de ces jolies et charmantes filles,", "es": "Era una de esas jóvenes bonitas y encantadoras,"}, {"fr": "nées, comme par une erreur du destin, dans une famille d’employés.", "es": "nacidas, como por un error del destino, en una familia de empleados."}, {"fr": "Elle n’avait pas de dot, pas d’espérances,", "es": "No tenía dote, ni esperanzas,"}, {"fr": "aucun moyen d’être connue, comprise, aimée,", "es": "ni medio alguno de ser conocida, comprendida, amada,"}, {"fr": "épousée par un homme riche et distingué ;", "es": "desposada por un hombre rico y distinguido;"}, {"fr": "et elle se laissa marier avec un petit commis du ministère de l’instruction publique.", "es": "y dejó que la casaran con un modesto empleado del Ministerio de Instrucción Pública."}].map((d,i)=>({...d,frA:CLIPS['fr'+(i+1)],esA:CLIPS['es'+(i+1)]}));
+const $=id=>document.getElementById(id),au=new Audio();
+au.preload='auto';
+let idx=0,step=0,playing=false,waiting=false,solo=false,timer=0;
+const NS='http://www.w3.org/2000/svg',beads=[],rows=[];
+const pressed=id=>$(id).getAttribute('aria-pressed')==='true';
+DATA.forEach((d,i)=>{
+  // Beads sit on the quadratic curve drawn as the thread
+  const t=(i+1)/(DATA.length+1),q=(a,b,c)=>(1-t)*(1-t)*a+2*t*(1-t)*b+t*t*c;
+  const g=document.createElementNS(NS,'g');
+  g.setAttribute('class','bead');g.setAttribute('tabindex',0);g.setAttribute('role','button');g.setAttribute('aria-label','Frase '+(i+1));
+  g.setAttribute('transform',`translate(${q(4,180,356)} ${q(6,128,6)})`);
+  g.innerHTML='<circle class="hit" r="24"/><path class="gem" d="M0-16L14-5L9 14H-9L-14-5Z"/><text y="1">'+(i+1)+'</text>';
+  g.onclick=()=>jump(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();jump(i)}};
+  $('necklace').append(g);beads.push(g);
+  const li=document.createElement('li');
+  for(const [l,n] of [['fr','Francés'],['es','Español']]){
+    const b=document.createElement('button'),s=document.createElement('small'),p=document.createElement('span');
+    b.className='ph '+l;s.textContent=n;p.textContent=d[l];p.lang=l;b.append(s,p);
+    b.onclick=()=>{if(l==='es')b.classList.add('show');one(i,l)};li.append(b);
+  }
+  $('list').append(li);rows.push(li);
+});
+function steps(){const f=Array(+$('rep').value).fill('fr'),m=$('mode').value;return m==='fe'?[...f,'es']:m==='ef'?['es',...f]:f}
+function paint(lang){
+  beads.forEach((b,i)=>b.setAttribute('class','bead'+(i===idx?' now':i<idx?' done':'')));
+  rows.forEach((r,i)=>{r.classList.toggle('now',i===idx);for(const l of ['fr','es'])r.querySelector('.'+l).classList.toggle('on',i===idx&&l===lang)});
+  $('ico').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');
+  $('play').setAttribute('aria-label',playing?'Pausar':'Reproducir');
+}
+function sound(i,l){
+  $('msg').textContent='';au.src=DATA[i][l+'A'];au.playbackRate=au.defaultPlaybackRate=+$('rate').value;
+  au.play().catch(e=>{if(e.name!=='AbortError'){playing=false;paint();$('msg').textContent='El navegador no dejó reproducir el audio. Tocá el botón de nuevo.'}});
+}
+function run(){
+  waiting=false;clearTimeout(timer);const s=steps();if(step>=s.length)step=0;
+  playing=true;solo=false;paint(s[step]);sound(idx,s[step]);
+  rows[idx].scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function one(i,l){clearTimeout(timer);waiting=false;solo=true;idx=i;step=0;playing=true;paint(l);sound(i,l)}
+function stop(){playing=false;waiting=false;solo=false;clearTimeout(timer);au.pause()}
+function jump(i){idx=(i+DATA.length)%DATA.length;step=0;run()}
+au.onended=()=>{
+  if(solo){stop();paint();return}
+  const s=steps(),was=s[step];step++;
+  if(step>=s.length){step=0;if(!pressed('loop')){if(idx===DATA.length-1){stop();idx=0;paint();return}idx++}}
+  // The repeat pause lasts as long as the French phrase, plus a margin
+  const ms=was==='fr'&&pressed('gap')?au.duration/au.playbackRate*1300+400:350;
+  waiting=true;timer=setTimeout(run,ms);
+};
+$('play').onclick=()=>{
+  if(playing){playing=false;if(waiting)clearTimeout(timer);else au.pause();paint();return}
+  if(!waiting&&au.src&&au.currentTime>0&&!au.ended){playing=true;const l=solo?(au.src===DATA[idx].esA?'es':'fr'):steps()[step];paint(l);au.play()}else run();
+};
+$('prev').onclick=()=>jump(idx-1);$('next').onclick=()=>jump(idx+1);
+$('rate').onchange=()=>{au.playbackRate=au.defaultPlaybackRate=+$('rate').value};
+$('mode').onchange=$('rep').onchange=()=>{const p=playing;stop();step=0;au.removeAttribute('src');if(p)run();else paint()};
+for(const id of ['gap','loop','hide'])$(id).onclick=()=>{
+  const v=!pressed(id);$(id).setAttribute('aria-pressed',v);
+  if(id==='hide'){$('list').classList.toggle('hide',v);document.querySelectorAll('.show').forEach(e=>e.classList.remove('show'))}
+};
+paint();
+</script>
+</body>
+</html>
