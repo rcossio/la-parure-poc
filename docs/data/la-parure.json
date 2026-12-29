@@ -1,0 +1,31 @@
+{
+  "title": "La Parure",
+  "author": "Guy de Maupassant",
+  "year": 1884,
+  "segments": [
+    {
+      "fr": "C’était une de ces jolies et charmantes filles,",
+      "es": "Era una de esas jóvenes bonitas y encantadoras,"
+    },
+    {
+      "fr": "nées, comme par une erreur du destin, dans une famille d’employés.",
+      "es": "nacidas, como por un error del destino, en una familia de empleados."
+    },
+    {
+      "fr": "Elle n’avait pas de dot, pas d’espérances,",
+      "es": "No tenía dote, ni esperanzas,"
+    },
+    {
+      "fr": "aucun moyen d’être connue, comprise, aimée,",
+      "es": "ni medio alguno de ser conocida, comprendida, amada,"
+    },
+    {
+      "fr": "épousée par un homme riche et distingué ;",
+      "es": "desposada por un hombre rico y distinguido;"
+    },
+    {
+      "fr": "et elle se laissa marier avec un petit commis du ministère de l’instruction publique.",
+      "es": "y dejó que la casaran con un modesto empleado del Ministerio de Instrucción Pública."
+    }
+  ]
+}
